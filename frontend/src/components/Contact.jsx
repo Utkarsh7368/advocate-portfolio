@@ -100,7 +100,7 @@ const Contact = () => {
             <div className="space-y-10">
               {[
                 { icon: <Phone size={22} />, title: 'Chamber Phone', lines: ['+91 9411435204', '+91 9997319666'] },
-                { icon: <Mail size={22} />, title: 'Direct Email', lines: ['advkamlesh20@gmail.com', 'kk0342@gmail.com'] },
+                { icon: <Mail size={22} />, title: 'Direct Email', lines: ['advkamlesh20@gmail.com', 'kk9342@gmail.com'] },
                 { icon: <MapPin size={22} />, title: 'Primary Address', lines: ['48 Kaushal Puri, Ram Jankipuram', 'Gali No 11, Chhota Bharwara,', 'Gomti Nagar, Lucknow'] },
               ].map((item, i) => (
                 <motion.div key={i} variants={itemVariants} className="flex items-start gap-6 group cursor-pointer">

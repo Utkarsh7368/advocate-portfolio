@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const navRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,15 +15,28 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Handle click outside to close mobile menu
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isOpen && navRef.current && !navRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
   const navLinks = [
     { name: 'Home', href: '#' },
     { name: 'About', href: '#about' },
+    { name: 'Achievements', href: '#achievements' },
     { name: 'Practice Areas', href: '#practice' },
     { name: 'Contact', href: '#contact' },
   ];
 
   return (
     <nav 
+      ref={navRef}
       className={`fixed top-0 left-0 w-full z-[100] transition-colors duration-500 py-4 ${
         isScrolled 
           ? 'bg-[#050B14]/85 backdrop-blur-2xl border-b border-legalGold/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)]' 
@@ -81,10 +95,10 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="md:hidden absolute top-full left-0 w-full bg-[#0A192F]/95 backdrop-blur-3xl border-b border-legalGold/20 shadow-2xl flex flex-col pt-4 pb-8 px-6 gap-6"
+            className="md:hidden absolute top-[100%] left-0 w-full bg-[#0A192F]/95 backdrop-blur-3xl border-b border-legalGold/20 shadow-2xl flex flex-col pt-4 pb-8 px-6 gap-6"
           >
             {navLinks.map((link, i) => (
-              <motion.a 
+               <motion.a 
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0, transition: { delay: i * 0.1 } }}
                 key={link.name} 

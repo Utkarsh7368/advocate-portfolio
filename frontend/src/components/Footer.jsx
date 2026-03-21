@@ -15,12 +15,12 @@ const Footer = () => {
         <p className="mb-12 text-gray-400 font-light text-lg uppercase tracking-[0.2em]">Supreme Court & High Court of India</p>
 
         <div className="flex justify-center gap-10 mb-16">
-           <a href="#" className="relative text-gray-300 text-sm uppercase tracking-widest font-medium hover:text-legalGold transition-colors group">
+           <a href="https://www.instagram.com/advkamlesh123?igsh=M2lkYmk3cXg0anRv" className="relative text-gray-300 text-sm uppercase tracking-widest font-medium hover:text-legalGold transition-colors group">
              Instagram: @advkamlesh123
              <span className="absolute -bottom-2 left-1/2 w-0 h-[1px] bg-legalGold transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
            </a>
            <span className="text-legalGold/30">|</span>
-           <a href="#" className="relative text-gray-300 text-sm uppercase tracking-widest font-medium hover:text-legalGold transition-colors group">
+           <a href="https://youtube.com/@kamlesh438?si=UbIRz4l1EiTvd6Bl" className="relative text-gray-300 text-sm uppercase tracking-widest font-medium hover:text-legalGold transition-colors group">
              YouTube: advocate kamlesh kumar
              <span className="absolute -bottom-2 left-1/2 w-0 h-[1px] bg-legalGold transition-all duration-300 group-hover:w-full group-hover:left-0"></span>
            </a>

@@ -139,7 +139,7 @@ const HeroAnimation = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d', { alpha: false, willReadFrequently: false });
+    const ctx = canvas.getContext('2d', { alpha: true, willReadFrequently: false });
 
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;
@@ -180,8 +180,7 @@ const HeroAnimation = () => {
       ctx.imageSmoothingQuality = 'high';
 
       // ── Clear / background ──
-      ctx.fillStyle = '#050B14';
-      ctx.fillRect(0, 0, PW, PH);
+      ctx.clearRect(0, 0, PW, PH);
 
       // ── Star particles ──
       particlesRef.current.forEach(p => p.draw(ctx));
@@ -225,9 +224,39 @@ const HeroAnimation = () => {
     return () => { cancelAnimationFrame(rafRef.current); window.removeEventListener('resize', resize); };
   }, [isLoaded]);
 
+  // ── Parallax mouse tracking ──────────────────────────────────────────────
+  const bgRef = useRef(null);
+  const mouseRef = useRef({ x: 0, y: 0 });
+  const rafMouseRef = useRef(null);
+
+  useEffect(() => {
+    const onMouseMove = (e) => {
+      const nx = (e.clientX / window.innerWidth  - 0.5) * 2;  // -1 to 1
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;  // -1 to 1
+      mouseRef.current = { x: nx, y: ny };
+    };
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+
+    let curX = 0, curY = 0;
+    const animateParallax = () => {
+      curX += (mouseRef.current.x - curX) * 0.04;
+      curY += (mouseRef.current.y - curY) * 0.04;
+      if (bgRef.current) {
+        bgRef.current.style.transform =
+          `translate(calc(-50% + ${curX * 12}px), calc(-50% + ${curY * 8}px)) scale(1.08)`;
+      }
+      rafMouseRef.current = requestAnimationFrame(animateParallax);
+    };
+    rafMouseRef.current = requestAnimationFrame(animateParallax);
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      cancelAnimationFrame(rafMouseRef.current);
+    };
+  }, []);
+
   return (
     <div ref={containerRef} className="relative w-full bg-[#050B14]" style={{ height: SCROLL_HEIGHT }}>
-      <div className="sticky top-0 w-full h-screen overflow-hidden">
+      <div className="sticky top-0 w-full h-screen overflow-hidden bg-[#050B14]">
 
         {/* Loading */}
         {!isLoaded && (
@@ -245,15 +274,10 @@ const HeroAnimation = () => {
           </div>
         )}
 
-        {/*
-          Canvas — GPU compositing layer.
-          CSS filter here applies AFTER canvas rendering and acts as a
-          global post-process pass: adds final contrast + saturation sheen.
-          drop-shadow adds a very slight atmospheric depth.
-        */}
+        {/* ── 1. CANVAS BASE LAYER (z-10) ── */}
         <canvas
           ref={canvasRef}
-          className="absolute inset-0 z-0"
+          className="absolute inset-0 z-10"
           style={{
             transform: 'translateZ(0)',
             willChange: 'transform',
@@ -261,24 +285,57 @@ const HeroAnimation = () => {
           }}
         />
 
-        {/*
-          Multi-layer cinematic vignette:
-          - Layer 1 (z-10): heavy bottom black fade
-          - Layer 2 (z-11): left-side dark panel that keeps text readable
-          - Layer 3 (z-12): subtle top edge fade
-        */}
-        <div className="absolute inset-0 z-10 pointer-events-none" style={{
+        {/* ── 2. SUPREME COURT TEXTURE OVERLAY (z-20) ── */}
+        {/* Because the canvas paints opaque JPEGs, we must overlay this faintly on top */}
+        <div
+          className="absolute inset-0 z-20 overflow-hidden pointer-events-none"
+        >
+          <img
+            ref={bgRef}
+            src="/images/supreme-court.jpg"
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            style={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%) scale(1.08)',
+              minWidth: '110%',
+              minHeight: '110%',
+              objectFit: 'cover',
+              opacity: 0.10, /* 10% opacity, pure alpha blend */
+              filter: 'blur(3px) grayscale(20%)',
+              willChange: 'transform',
+              transition: 'transform 0.1s linear',
+            }}
+          />
+        </div>
+
+        {/* ── 1. CANVAS BASE LAYER (z-10) — The 3D Model ── */}
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 z-10"
+          style={{
+            transform: 'translateZ(0)',
+            willChange: 'transform',
+            filter: 'contrast(1.10) saturate(1.15) brightness(1.03)',
+          }}
+        />
+
+        {/* ── 3. CINEMATIC VIGNETTES (z-30) ── */}
+        <div className="absolute inset-0 z-30 pointer-events-none" style={{
           background: 'linear-gradient(to top, #050B14 0%, rgba(5,11,20,0.6) 22%, transparent 55%)',
         }} />
-        <div className="absolute inset-0 z-11 pointer-events-none" style={{
+        <div className="absolute inset-0 z-30 pointer-events-none" style={{
           background: 'linear-gradient(to right, rgba(5,11,20,0.82) 0%, rgba(5,11,20,0.45) 32%, transparent 60%)',
         }} />
-        <div className="absolute inset-0 z-12 pointer-events-none" style={{
+        <div className="absolute inset-0 z-30 pointer-events-none" style={{
           background: 'linear-gradient(to bottom, rgba(5,11,20,0.5) 0%, transparent 18%)',
         }} />
 
-        {/* Hero Text */}
-        <div className="absolute inset-0 z-20 flex items-center pointer-events-none">
+        {/* ── 4. HERO TEXT (z-40) ── */}
+        <div className="absolute inset-0 z-40 flex items-center pointer-events-none">
           <div
             ref={textRef}
             className="max-w-xl ml-12 lg:ml-24 pointer-events-auto mt-16"
@@ -317,7 +374,7 @@ const HeroAnimation = () => {
         </div>
 
         {/* Scroll cue */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 opacity-40">
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-2 opacity-40">
           <span className="text-white text-[10px] uppercase tracking-[0.3em]">Scroll</span>
           <div className="w-[1px] h-14 bg-white/20 overflow-hidden relative">
             <div className="w-full h-1/2 bg-legalGold absolute top-0 animate-[scrollBar_2s_ease-in-out_infinite]" />

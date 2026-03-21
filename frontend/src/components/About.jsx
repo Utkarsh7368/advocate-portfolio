@@ -55,13 +55,13 @@ const About = () => {
           <motion.div variants={itemVariants} className="flex gap-12 text-white mt-12">
             <div>
               <div className="font-playfair text-5xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.1)] mb-2 group">
-                 <span className="text-legalGold">20</span>+
+                 <span className="text-legalGold">8</span>+
               </div>
               <div className="text-xs text-legalGold uppercase tracking-[0.2em] font-semibold">Years Legacy</div>
             </div>
             <div>
               <div className="font-playfair text-5xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.1)] mb-2">
-                 10k<span className="text-legalGold">+</span>
+                 5k<span className="text-legalGold">+</span>
               </div>
               <div className="text-xs text-legalGold uppercase tracking-[0.2em] font-semibold">Cases Handled</div>
             </div>

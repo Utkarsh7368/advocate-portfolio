@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 const STATS = [
-  { value: 20, suffix: '+', label: 'Years in Practice' },
-  { value: 10000, suffix: '+', label: 'Cases Handled' },
+  { value: 8, suffix: '+', label: 'Years in Practice' },
+  { value: 5000, suffix: '+', label: 'Cases Handled' },
   { value: 3, suffix: '', label: 'Supreme & High Courts' },
   { value: 98, suffix: '%', label: 'Success Rate' },
 ];
