@@ -33,11 +33,12 @@ const Navbar = () => {
         
         {/* Premium Legal Logo */}
         <div className="flex items-center gap-4 cursor-pointer group">
-          <div className="relative w-12 h-12 flex items-center justify-center rounded-full overflow-hidden">
-             <div className="absolute inset-0 bg-gradient-to-br from-legalGold to-yellow-700 opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
-             <div className="w-[46px] h-[46px] border border-legalGold flex items-center justify-center rounded-full text-legalGold font-playfair font-black text-xl z-10 transition-transform duration-500 group-hover:scale-105 shadow-[0_0_15px_rgba(197,160,89,0.3)]">
-                KG
-             </div>
+          <div className="relative w-12 h-12 flex items-center justify-center rounded-full overflow-hidden border border-legalGold/40 shadow-[0_0_15px_rgba(197,160,89,0.25)] group-hover:shadow-[0_0_22px_rgba(197,160,89,0.45)] transition-shadow duration-500">
+             <img
+               src="/images/advocate-logo.jpeg"
+               alt="Advocate Kamlesh Kumar Gupta"
+               className="w-full h-full object-cover rounded-full scale-105 group-hover:scale-110 transition-transform duration-500"
+             />
           </div>
           <div className="flex flex-col justify-center">
             <span className={`font-playfair font-bold text-lg leading-tight tracking-wide transition-colors duration-300 ${isScrolled ? 'text-white' : 'text-gray-100'}`}>
