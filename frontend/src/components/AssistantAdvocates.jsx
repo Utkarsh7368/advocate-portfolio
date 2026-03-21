@@ -21,7 +21,7 @@ const advocates = [
     experience: '1 Years Experience',
     description:
       'Expert in family law disputes including divorce, child custody, and alimony, alongside civil litigation matters at district and subordinate courts.',
-    image: '/images/advocate2.jpg',
+    image: '/images/advocate2.jpeg',
     icon: <Users size={18} />,
     contact: '+91 62613 38159',
   },
@@ -56,20 +56,20 @@ const AdvocateCard = ({ advocate, index }) => {
       />
 
       {/* Image area */}
-      <div className="relative w-full overflow-hidden" style={{ height: 280 }}>
+      <div className="relative w-full overflow-hidden" style={{ height: 360 }}>
         {!imgError ? (
           <img
             src={advocate.image}
             alt={advocate.name}
             onError={() => setImgError(true)}
-            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-full object-cover object-[center_15%] transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
           />
         ) : (
           <div
             className="w-full h-full flex items-center justify-center"
             style={{
-              background: 'linear-gradient(135deg, #0A192F 0%, #050B14 60%, rgba(197,160,89,0.08) 100%)',
+               background: 'linear-gradient(135deg, #0A192F 0%, #050B14 60%, rgba(197,160,89,0.08) 100%)',
             }}
           >
             <div
@@ -87,26 +87,25 @@ const AdvocateCard = ({ advocate, index }) => {
 
         {/* Gradient mask */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 z-20 pointer-events-none"
           style={{
             background: 'linear-gradient(to bottom, transparent 40%, rgba(5,11,20,0.95) 100%)',
           }}
         />
 
         {/* Role badge */}
-        <div className="absolute bottom-4 left-5 right-5">
-          <div className="flex items-center gap-2">
-            <div
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider"
-              style={{
-                background: 'rgba(197,160,89,0.15)',
-                border: '1px solid rgba(197,160,89,0.3)',
-                color: '#C5A059',
-              }}
-            >
-              {advocate.icon}
-              {advocate.role}
-            </div>
+        <div className="absolute bottom-4 left-4 right-4 z-30 flex justify-center">
+          <div
+            className="flex items-center justify-center flex-wrap gap-1.5 px-4 py-2 rounded-2xl text-[11px] font-bold uppercase tracking-wider text-center w-full max-w-full"
+            style={{
+              background: 'rgba(197,160,89,0.15)',
+              border: '1px solid rgba(197,160,89,0.3)',
+              color: '#C5A059',
+              backdropFilter: 'blur(10px)',
+            }}
+          >
+            {advocate.icon}
+            <span className="leading-snug break-words">{advocate.role}</span>
           </div>
         </div>
       </div>
